@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Avançado de ECG - Fisiologia e Interpretação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .vignette {
+            font-family: 'Merriweather', serif;
+            color: #1f2937;
+            line-height: 1.8;
+        }
+        .option-label {
+            transition: all 0.2s;
+        }
+        .option-radio:checked + .option-label {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+        }
+        .explanation-box {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white py-8 shadow-lg">
+        <div class="container mx-auto px-4 max-w-4xl text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Simulado Avançado de ECG</h1>
+            <p class="text-blue-200 text-lg">Eletrofisiologia, Vetores e Interpretação Clínica</p>
+            <div class="mt-4 inline-block bg-blue-800 px-4 py-1 rounded-full text-sm font-semibold">
+                Foco: Residência Médica / ENARE / Board Review
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 max-w-4xl py-8">
+        
+        <!-- Intro Card -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8 border-l-4 border-blue-600">
+            <h2 class="text-xl font-bold text-gray-800 mb-2">Instruções</h2>
+            <p class="text-gray-600">Este simulado contém 15 questões de alta complexidade divididas em 3 tópicos. Leia atentamente os enunciados (vignettes clínicas) e selecione a alternativa correta. Ao confirmar, o gabarito comentado será exibido.</p>
+        </div>
+
+        <!-- Topics Container -->
+        <div id="quiz-container">
+            <!-- Questions will be injected here by JS -->
+        </div>
+
+        <!-- Reset Button -->
+        <div class="text-center py-8">
+            <button onclick="window.scrollTo(0,0); location.reload();" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded-lg shadow transition duration-300">
+                <i class="fas fa-redo mr-2"></i> Reiniciar Simulado
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center text-sm">
+        <p>Material de Estudo - Uso Acadêmico</p>
+    </footer>
+
+    <script>
+        // Database of Questions
+        const quizData = [
+            {
+                topic: "Tópico 1: Eletrofisiologia Celular e Potencial de Ação",
+                questions: [
+                    {
+                        id: 1,
+                        text: "Um paciente de 65 anos é admitido na emergência com quadro de bradicardia sintomática e hipotensão. O médico residente explica aos acadêmicos que a automaticidade do nó sinusal é garantida por uma instabilidade elétrica específica na Fase 4 do potencial de ação. Considerando a eletrofisiologia das células de resposta lenta (nódulos), assinale a alternativa que descreve corretamente o mecanismo iônico responsável pela despolarização diastólica espontânea (automatismo) e a diferença fundamental para as células de resposta rápida.",
+                        options: [
+                            { id: 'a', text: "A Fase 4 nas células nodais é mantida estável pela bomba de Na+/K+ até que um estímulo externo deflagre a abertura rápida de canais de Sódio (Na+), gerando um potencial 'tudo ou nada'." },
+                            { id: 'b', text: "O automatismo ocorre devido à corrente 'funny' (If), ativada pela hiperpolarização final da fase anterior, permitindo entrada lenta de Na+, seguida pela entrada de Ca2+ (canais T), elevando o potencial até o limiar sem estímulo externo." },
+                            { id: 'c', text: "As células de resposta lenta possuem uma Fase 0 mediada pela entrada maciça de Na+ através de canais rápidos dependentes de voltagem, garantindo uma condução veloz do impulso para o átrio esquerdo." },
+                            { id: 'd', text: "A instabilidade da Fase 4 é gerada exclusivamente pelo fechamento dos canais de K+, sem participação de influxo de cátions, o que torna o potencial de repouso progressivamente mais negativo." },
+                            { id: 'e', text: "Diferente dos cardiomiócitos contráteis, as células nodais possuem um platô (Fase 2) extremamente prolongado, o que impede a tetania cardíaca e favorece o enchimento ventricular." }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> Nas células marcapasso, após a repolarização, a hiperpolarização ativa canais <em>funny</em> (entrada de Na+). Isso, somado à entrada de Ca2+ e redução da saída de K+, gera a despolarização espontânea.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Fase 4 estável é característica de células contráteis, não nodais.<br>
+                            C) A Fase 0 em nós é dependente de Cálcio (lenta), não Sódio.<br>
+                            D) O automatismo exige entrada de cargas positivas (Na+ e Ca2+), não apenas fechamento de K+.<br>
+                            E) Células nodais não possuem platô (Fase 2) verdadeiro.
+                        `
+                    },
+                    {
+                        id: 2,
+                        text: "Durante uma cirurgia cardíaca, observa-se que, ao pinçar a artéria que irriga o Nó Sinusal, o coração assume um ritmo juncional (Nó AV) mais lento. Após a restauração do fluxo, o Nó Sinusal retoma o comando e o ritmo juncional cessa imediatamente. Esse fenômeno de hierarquia dos marcapassos é explicado pelo mecanismo de 'Supressão por Superestimulação' (Overdrive Suppression). Qual é a base eletrofisiológica desse mecanismo nas células de marcapasso latente (como as fibras de Purkinje)?",
+                        options: [
+                            { id: 'a', text: "A alta frequência de disparos do nó sinusal inativa permanentemente os canais de cálcio tipo L nas fibras de Purkinje, impedindo a despolarização." },
+                            { id: 'b', text: "A estimulação rápida e repetida aumenta o influxo de Na+ nas células latentes, estimulando intensamente a bomba Na+/K+-ATPase, o que gera uma hiperpolarização da membrana e suprime a inclinação da Fase 4." },
+                            { id: 'c', text: "A condução rápida através do sistema His-Purkinje cria um período refratário absoluto prolongado na Fase 2, impedindo qualquer despolarização espontânea." },
+                            { id: 'd', text: "O Nó Sinusal libera acetilcolina diretamente nas fibras de Purkinje, inibindo a corrente funny através da via do AMP cíclico." },
+                            { id: 'e', text: "A repolarização atrial gera um vetor elétrico que anula magneticamente os vetores de despolarização diastólica dos ventrículos." }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> A alta frequência imposta pelo nó sinusal faz entrar muito Na+ nas células latentes. A bomba Na+/K+ trabalha excessivamente para expulsar esse Na+ (trocando por K+), o que é eletrogênico e deixa a célula mais negativa (hiperpolarizada), afastando-a do limiar de disparo.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Não ocorre inativação permanente.<br>
+                            C) O mecanismo é via hiperpolarização diastólica, não refratariedade sistólica.<br>
+                            D) É um fenômeno elétrico de frequência, não mediado por neurotransmissores à distância.<br>
+                            E) Anulação magnética de vetores não existe nesse contexto.
+                        `
+                    },
+                    {
+                        id: 3,
+                        text: "Um paciente em uso de antiarrítmicos apresenta no ECG um alargamento significativo do complexo QRS. Considerando a correlação entre as fases do potencial de ação dos cardiomiócitos ventriculares (células ordinárias) e o traçado eletrocardiográfico, o fármaco em questão atua bloqueando predominantemente quais canais iônicos e em qual fase do potencial de ação?",
+                        options: [
+                            { id: 'a', text: "Bloqueio de canais de K+ na Fase 3, prolongando a repolarização." },
+                            { id: 'b', text: "Bloqueio de canais de Ca2+ tipo L na Fase 2, encurtando o platô." },
+                            { id: 'c', text: "Bloqueio de canais rápidos de Na+ na Fase 0, diminuindo a velocidade de ascensão do potencial de ação (dV/dt)." },
+                            { id: 'd', text: "Bloqueio da bomba Na+/K+ na Fase 4, desestabilizando o potencial de repouso." },
+                            { id: 'e', text: "Ativação dos canais funny na Fase 1, promovendo repolarização precoce." }
+                        ],
+                        correct: 'c',
+                        explanation: `
+                            <strong>Correta: C.</strong> O QRS representa a despolarização ventricular (Fase 0). Em células ventriculares, a Fase 0 depende da entrada rápida de Sódio. Bloqueadores de canal de Na+ (Classe I) retardam essa fase, alargando o QRS.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Bloqueio de K+ prolonga o QT (repolarização), não necessariamente o QRS.<br>
+                            B) Bloqueio de Cálcio afeta mais a condução nodal ou contratilidade.<br>
+                            D) Bloqueio da bomba (digitálicos) não alarga QRS primariamente.<br>
+                            E) Canais funny não atuam na Fase 1.
+                        `
+                    },
+                    {
+                        id: 4,
+                        text: "Analise a fisiologia da contração cardíaca. Diferente do músculo esquelético, o músculo cardíaco não entra em tetania (contração sustentada espástica), mesmo sob alta estimulação. Essa propriedade de segurança biológica deve-se a uma característica específica do potencial de ação ventricular, correlacionada a um segmento do ECG. Assinale a alternativa correta.",
+                        options: [
+                            { id: 'a', text: "Deve-se à Fase 0 extremamente rápida, que permite que o coração repolarize antes de contrair." },
+                            { id: 'b', text: "Deve-se ao longo período refratário absoluto causado pela Fase 2 (platô), mantido pela entrada de Ca2+, impedindo um novo potencial de ação antes que o relaxamento mecânico inicie." },
+                            { id: 'c', text: "Deve-se à ausência de retículo sarcoplasmático nos cardiomiócitos, dependendo apenas do cálcio extracelular." },
+                            { id: 'd', text: "Ocorre porque a Fase 3 de repolarização é mais rápida que a despolarização, encurtando o intervalo QT." },
+                            { id: 'e', text: "É resultado da condução lenta no Nó AV, que filtra estímulos acima de 100 bpm." }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> A Fase 2 (Platô) mantém a célula despolarizada (e refratária) por quase todo o tempo da contração mecânica. Isso obriga o coração a relaxar antes de poder ser estimulado novamente, prevenindo tetania.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) A velocidade da Fase 0 não previne tetania.<br>
+                            C) Cardiomiócitos têm retículo sarcoplasmático.<br>
+                            D) O QT curto favoreceria arritmias, não previne tetania.<br>
+                            E) O filtro AV protege de taquicardias atriais, mas a prevenção da tetania é propriedade intrínseca da célula ventricular.
+                        `
+                    },
+                    {
+                        id: 5,
+                        text: "Em relação às correntes iônicas e a morfologia do potencial de ação nas diferentes regiões cardíacas (heterogeneidade), considere as afirmações abaixo sobre a Fase 0 (despolarização):<br>I. No Nó Sinusal, a Fase 0 é lenta e dependente de Cálcio.<br>II. Nas fibras de Purkinje, a Fase 0 é rápida e dependente de Sódio.<br>III. No músculo ventricular, a Fase 0 determina a inscrição do complexo QRS no ECG.<br>Estão corretas:",
+                        options: [
+                            { id: 'a', text: "Apenas I." },
+                            { id: 'b', text: "Apenas II." },
+                            { id: 'c', text: "Apenas I e III." },
+                            { id: 'd', text: "Apenas II e III." },
+                            { id: 'e', text: "I, II e III." }
+                        ],
+                        correct: 'e',
+                        explanation: `
+                            <strong>Correta: E.</strong> Todas as afirmativas são verdadeiras.<br>
+                            I. Verdadeiro: Nós têm resposta lenta (Cálcio).<br>
+                            II. Verdadeiro: Purkinje é tecido de condução rápida (Sódio).<br>
+                            III. Verdadeiro: O QRS é a representação vetorial da Fase 0 ventricular maciça.
+                        `
+                    }
+                ]
+            },
+            {
+                topic: "Tópico 2: Teoria do Dipolo e Vetores",
+                questions: [
+                    {
+                        id: 6,
+                        text: "Um estudante de medicina questiona por que a Onda T do ECG é positiva na maioria das derivações (como DII e V5), sendo que ela representa a repolarização ventricular, um fenômeno elétrico oposto à despolarização (que gera o QRS positivo). Baseando-se na Teoria do Dipolo, qual a explicação física correta para esse fenômeno?",
+                        options: [
+                            { id: 'a', text: "A repolarização ventricular ocorre no mesmo sentido da despolarização (do endocárdio para o epicárdio), gerando um dipolo com cargas invertidas que resulta em deflexão positiva." },
+                            { id: 'b', text: "O galvanômetro do ECG inverte automaticamente o sinal da Onda T para facilitar a leitura clínica." },
+                            { id: 'c', text: "A repolarização ocorre do epicárdio para o endocárdio (sentido inverso à despolarização). Como o fenômeno é de recuperação de cargas (negativo voltando a ser positivo), o vetor resultante aponta na mesma direção do vetor de despolarização." },
+                            { id: 'd', text: "A Onda T representa a repolarização atrial, que se soma à repolarização ventricular, criando um vetor positivo." },
+                            { id: 'e', text: "Durante a repolarização, o coração se torna eletricamente neutro, e a Onda T é apenas um artefato da contração mecânica." }
+                        ],
+                        correct: 'c',
+                        explanation: `
+                            <strong>Correta: C.</strong> Fisicamente, um evento de carga 'oposta' (repolarização) viajando em direção 'oposta' (Epicárdio -> Endocárdio) gera uma deflexão de mesma polaridade no ECG. O vetor da onda T acaba apontando para o ápice, concordante com o QRS.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Se fosse no mesmo sentido, a onda T seria negativa.<br>
+                            B) Não há inversão artificial.<br>
+                            D) Repolarização atrial é a onda Ta (oculta).<br>
+                            E) A onda T é um fenômeno elétrico real.
+                        `
+                    },
+                    {
+                        id: 7,
+                        text: "Na análise vetorial do complexo QRS em um coração anatomicamente normal, observamos a formação de uma pequena onda 'q' inicial nas derivações laterais esquerdas (V5, V6, DI) e uma pequena onda 'r' inicial em V1. Que evento fisiológico e qual direção vetorial explicam essas deflexões iniciais?",
+                        options: [
+                            { id: 'a', text: "Despolarização dos átrios; vetor apontando para a esquerda e para trás." },
+                            { id: 'b', text: "Despolarização do septo interventricular; vetor apontando da esquerda para a direita e para frente." },
+                            { id: 'c', text: "Despolarização da parede livre do ventrículo esquerdo; vetor apontando para a esquerda e para baixo." },
+                            { id: 'd', text: "Despolarização das bases ventriculares; vetor apontando para cima e para a direita." },
+                            { id: 'e', text: "Repolarização precoce das fibras de Purkinje; vetor apontando para o ápice." }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> O primeiro vetor da ativação ventricular é o septal. Ele ocorre da esquerda para a direita. Por isso, aproxima-se de V1 (onda r) e afasta-se de V6 (onda q).<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Átrios = Onda P.<br>
+                            C) Parede livre = 2º vetor (Onda R em V6, S em V1).<br>
+                            D) Bases = 3º vetor (parte final do QRS).
+                        `
+                    },
+                    {
+                        id: 8,
+                        text: "Considere um galvanômetro registrando a atividade elétrica de uma fibra miocárdica isolada imersa em solução condutora. Conforme a Teoria do Dipolo, o registro será uma linha isoelétrica (potencial zero) em duas situações distintas. Quais são elas?",
+                        options: [
+                            { id: 'a', text: "Apenas quando a célula está totalmente repolarizada (repouso)." },
+                            { id: 'b', text: "Quando a célula está totalmente repolarizada (repouso) OU totalmente despolarizada (fase de platô)." },
+                            { id: 'c', text: "Durante a fase 0 (despolarização rápida) e durante a fase 3 (repolarização)." },
+                            { id: 'd', text: "Apenas quando o vetor do dipolo está paralelo ao eixo dos eletrodos." },
+                            { id: 'e', text: "Quando a frequência cardíaca está abaixo de 60 bpm." }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> O ECG mede diferença de potencial. Se a célula está toda em repouso, não há diferença. Se a célula está toda despolarizada (platô), também não há diferença de potencial entre um ponto e outro da membrana. Deflexões só ocorrem quando há um dipolo (parte despolarizada e parte não).<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Incompleta (esqueceu a despolarização total).<br>
+                            C) Nessas fases há dipolos migrando, gerando deflexões.<br>
+                            D) Paralelo gera deflexão máxima.
+                        `
+                    },
+                    {
+                        id: 9,
+                        text: "Um vetor elétrico cardíaco resultante aponta exatamente para -30° no plano frontal. Baseando-se no sistema de referência hexaxial (Derivações de Einthoven e Goldberger), como se apresentará a morfologia do complexo QRS nas derivações aVL e DII, respectivamente?",
+                        options: [
+                            { id: 'a', text: "aVL: Positivo (R pura); DII: Negativo (S profunda)." },
+                            { id: 'b', text: "aVL: Isoelétrico; DII: Positivo." },
+                            { id: 'c', text: "aVL: Negativo; DII: Positivo." },
+                            { id: 'd', text: "aVL: Positivo; DII: Isoelétrico." },
+                            { id: 'e', text: "aVL: Negativo; DII: Negativo." }
+                        ],
+                        correct: 'd',
+                        explanation: `
+                            <strong>Correta: D.</strong> O polo positivo de aVL está em -30°. Se o vetor é -30°, aVL vê ele de frente (Positivo máximo). DII está em +60°. A diferença angular entre -30° e +60° é 90°. Vetores perpendiculares geram traçado isoelétrico.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A, B, C, E são inconsistentes com a geometria do sistema hexaxial.
+                        `
+                    },
+                    {
+                        id: 10,
+                        text: "Sobre o Segmento ST e sua correlação vetorial e fisiológica, assinale a afirmativa correta:",
+                        options: [
+                            { id: 'a', text: "O Segmento ST representa a fase de repouso diastólico ventricular, por isso é isoelétrico." },
+                            { id: 'b', text: "Corresponde à fase 1 do potencial de ação e sua elevação indica repolarização precoce fisiológica." },
+                            { id: 'c', text: "É isoelétrico porque, durante a fase de platô (Fase 2), todas as células ventriculares estão despolarizadas simultaneamente, não havendo gradiente de voltagem (dipolo) detectável na superfície." },
+                            { id: 'd', text: "Representa a condução lenta do estímulo através do sistema de Purkinje nas regiões basais." },
+                            { id: 'e', text: "O desnivelamento do segmento ST é causado pela falha mecânica da bomba de Sódio-Potássio durante a sístole." }
+                        ],
+                        correct: 'c',
+                        explanation: `
+                            <strong>Correta: C.</strong> O segmento ST coincide com a Fase 2 (platô). Todo o miocárdio está com potencial próximo de 0mV (despolarizado). Sem diferença de potencial entre regiões, não há corrente (isoelétrico).<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Repouso diastólico é o intervalo TP.<br>
+                            B) ST é Fase 2, não Fase 1.<br>
+                            E) Desnivelamento é elétrico (corrente de lesão), não falha de bomba mecânica.
+                        `
+                    }
+                ]
+            },
+            {
+                topic: "Tópico 3: ECG Normal, Medidas e Derivações",
+                questions: [
+                    {
+                        id: 11,
+                        text: "Durante a realização de um ECG, o técnico troca os cabos dos membros superiores: coloca o eletrodo do braço direito (RA - Vermelho) no braço esquerdo e o do braço esquerdo (LA - Amarelo) no braço direito. Considerando o Triângulo de Einthoven e a definição matemática das derivações bipolares, o que acontecerá com a morfologia da onda P e do complexo QRS na derivação DI?",
+                        options: [
+                            { id: 'a', text: "DI ficará invertida (negativa), pois DI mede a diferença de potencial LA menos RA. Ao inverter, torna-se RA menos LA." },
+                            { id: 'b', text: "DI permanecerá inalterada, pois o eixo horizontal do coração não muda." },
+                            { id: 'c', text: "DI se tornará uma linha isoelétrica, pois os potenciais se anulam." },
+                            { id: 'd', text: "DI assumirá a morfologia da derivação DIII." },
+                            { id: 'e', text: "Não haverá alteração em DI, apenas nas derivações precordiais." }
+                        ],
+                        correct: 'a',
+                        explanation: `
+                            <strong>Correta: A.</strong> DI = Braço Esquerdo (LA) - Braço Direito (RA). Se trocarmos os eletrodos, o aparelho lê RA - LA, invertendo matematicamente o sinal. Ondas positivas viram negativas.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            As demais opções ignoram a definição física do dipolo em DI.
+                        `
+                    },
+                    {
+                        id: 12,
+                        text: "Um paciente apresenta um ECG com intervalo RR irregularmente irregular. Para calcular a frequência cardíaca (FC) média neste caso, qual método é o mais adequado, considerando a padronização padrão (25mm/s)?",
+                        options: [
+                            { id: 'a', text: "Método dos 1500: Dividir 1500 pelo número de quadradinhos entre dois complexos QRS consecutivos." },
+                            { id: 'b', text: "Método dos 300: Dividir 300 pelo número de quadrados grandes entre dois QRS." },
+                            { id: 'c', text: "Contar o número de complexos QRS em uma faixa de 6 segundos (30 quadrados grandes) e multiplicar por 10." },
+                            { id: 'd', text: "Utilizar a média aritmética simples dos intervalos PR." },
+                            { id: 'e', text: "Medir a duração da onda P e multiplicar por 100." }
+                        ],
+                        correct: 'c',
+                        explanation: `
+                            <strong>Correta: C.</strong> Em ritmos irregulares (como FA), os métodos de divisão (300/1500) falham porque o RR muda a cada batimento. O correto é fazer uma média temporal: contar batimentos em 6 segundos (30 quadradões) e multiplicar por 10 para estimar em 1 minuto.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A e B servem apenas para ritmos regulares.
+                        `
+                    },
+                    {
+                        id: 13,
+                        text: "A Lei de Einthoven estabelece uma relação matemática fundamental entre as derivações bipolares do plano frontal. Se em um determinado momento do ciclo cardíaco, a voltagem registrada em DI é +0,5 mV e em DIII é +0,3 mV, qual deve ser, obrigatoriamente, a voltagem registrada em DII?",
+                        options: [
+                            { id: 'a', text: "+0,2 mV" },
+                            { id: 'b', text: "+0,8 mV" },
+                            { id: 'c', text: "-0,2 mV" },
+                            { id: 'd', text: "+0,15 mV" },
+                            { id: 'e', text: "+1,5 mV" }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> Lei de Einthoven: DII = DI + DIII. Portanto, 0,5 + 0,3 = 0,8 mV.<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            São matematicamente incorretas baseadas na lei de vetores.
+                        `
+                    },
+                    {
+                        id: 14,
+                        text: "Na análise de intervalos, o intervalo QT é crucial para avaliar risco de arritmias malignas. Sobre as medidas e definições normais do ECG, assinale a correta:",
+                        options: [
+                            { id: 'a', text: "O intervalo PR normal varia de 0,12s a 0,20s; valores inferiores indicam bloqueio atrioventricular." },
+                            { id: 'b', text: "O intervalo QT compreende apenas a despolarização ventricular, terminando no fim do QRS." },
+                            { id: 'c', text: "O Intervalo QT representa a sístole elétrica ventricular (despolarização + repolarização) e deve ser corrigido pela frequência cardíaca, pois diminui à medida que a frequência aumenta." },
+                            { id: 'd', text: "Um QRS com duração de 0,14s (3,5 quadradinhos) é considerado normal em adultos jovens." },
+                            { id: 'e', text: "A onda U é a primeira deflexão negativa após a onda P." }
+                        ],
+                        correct: 'c',
+                        explanation: `
+                            <strong>Correta: C.</strong> O QT engloba QRS + Seg ST + Onda T (toda a atividade elétrica ventricular). Ele é dependente da FC (fórmula de Bazett é usada para corrigir).<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) PR curto indica pré-excitação (WPW), não bloqueio.<br>
+                            B) QT vai até o fim da onda T.<br>
+                            D) QRS normal é até 0,10-0,12s. 0,14s é alargado.<br>
+                            E) Onda U vem após a T. Primeira negativa após P é onda Q.
+                        `
+                    },
+                    {
+                        id: 15,
+                        text: "Considere o eixo das derivações no plano frontal. A derivação aVF 'olha' o coração de baixo (+90°) e a derivação DI 'olha' da esquerda (0°). Se um ECG apresenta QRS predominantemente positivo em DI e predominantemente negativo em aVF, em qual quadrante o eixo elétrico do coração está localizado e qual a possível interpretação clínica?",
+                        options: [
+                            { id: 'a', text: "Quadrante inferior esquerdo (0° a +90°); Eixo Normal." },
+                            { id: 'b', text: "Quadrante superior esquerdo (0° a -90°); Possível Desvio de Eixo à Esquerda." },
+                            { id: 'c', text: "Quadrante inferior direito (+90° a +180°); Desvio de Eixo à Direita." },
+                            { id: 'd', text: "Quadrante superior direito (-90° a -180°); Eixo Extremo ('Terra de Ninguém')." },
+                            { id: 'e', text: "O eixo é indeterminado." }
+                        ],
+                        correct: 'b',
+                        explanation: `
+                            <strong>Correta: B.</strong> DI Positivo = Vetor para esquerda. aVF Negativo = Vetor para cima (foge do pé). Esquerda + Cima = Quadrante Superior Esquerdo (Desvio à Esquerda).<br><br>
+                            <strong>Por que as outras estão erradas?</strong><br>
+                            A) Exigiria aVF positivo.<br>
+                            C) Exigiria DI negativo e aVF positivo.<br>
+                            D) Exigiria ambos negativos.
+                        `
+                    }
+                ]
+            }
+        ];
+
+        // Render Function
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((section, sIndex) => {
+                // Topic Header
+                const topicHeader = document.createElement('div');
+                topicHeader.className = "mt-10 mb-6 border-b-2 border-blue-200 pb-2";
+                topicHeader.innerHTML = `<h3 class="text-2xl font-bold text-blue-800">${section.topic}</h3>`;
+                container.appendChild(topicHeader);
+
+                // Questions
+                section.questions.forEach((q, qIndex) => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white rounded-xl shadow-md p-6 mb-6 transition hover:shadow-lg";
+                    card.id = `card-${q.id}`;
+
+                    let optionsHtml = '';
+                    q.options.forEach(opt => {
+                        optionsHtml += `
+                            <div class="mb-3">
+                                <input type="radio" name="q${q.id}" id="q${q.id}-${opt.id}" value="${opt.id}" class="option-radio hidden">
+                                <label for="q${q.id}-${opt.id}" class="option-label block p-4 border rounded-lg cursor-pointer hover:bg-gray-50 border-gray-200">
+                                    <span class="font-bold mr-2 text-gray-500 uppercase">${opt.id})</span> ${opt.text}
+                                </label>
+                            </div>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div class="flex items-center mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mr-2">Questão ${q.id}</span>
+                        </div>
+                        <p class="vignette text-lg mb-6">${q.text}</p>
+                        <form id="form-${q.id}">
+                            ${optionsHtml}
+                        </form>
+                        <div class="mt-4 flex items-center justify-between">
+                            <button onclick="checkAnswer(${q.id}, '${q.correct}')" id="btn-${q.id}" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded shadow transition duration-200">
+                                Confirmar Resposta
+                            </button>
+                        </div>
+                        <div id="explanation-${q.id}" class="explanation-box mt-6 p-5 bg-yellow-50 border-l-4 border-yellow-400 rounded text-gray-700">
+                            <h4 class="font-bold text-yellow-800 mb-2"><i class="fas fa-info-circle mr-1"></i> Gabarito Comentado</h4>
+                            <p>${q.explanation}</p>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            });
+        }
+
+        // Check Answer Function
+        function checkAnswer(questionId, correctOption) {
+            const selected = document.querySelector(`input[name="q${questionId}"]:checked`);
+            const btn = document.getElementById(`btn-${questionId}`);
+            const explanation = document.getElementById(`explanation-${questionId}`);
+            
+            if (!selected) {
+                alert("Por favor, selecione uma alternativa.");
+                return;
+            }
+
+            const selectedValue = selected.value;
+            const labels = document.querySelectorAll(`#form-${questionId} .option-label`);
+
+            // Disable all inputs
+            document.querySelectorAll(`input[name="q${questionId}"]`).forEach(input => input.disabled = true);
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerText = "Respondido";
+
+            // Color coding
+            labels.forEach(label => {
+                const forId = label.getAttribute('for');
+                const optionId = forId.split('-')[1];
+
+                if (optionId === correctOption) {
+                    label.classList.remove('border-gray-200', 'hover:bg-gray-50');
+                    label.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    label.innerHTML += ' <i class="fas fa-check-circle text-green-600 float-right mt-1"></i>';
+                } else if (optionId === selectedValue && selectedValue !== correctOption) {
+                    label.classList.remove('border-gray-200', 'hover:bg-gray-50');
+                    label.classList.add('bg-red-100', 'border-red-500', 'text-red-900');
+                    label.innerHTML += ' <i class="fas fa-times-circle text-red-600 float-right mt-1"></i>';
+                }
+            });
+
+            // Show explanation
+            explanation.style.display = 'block';
+            
+            if (selectedValue === correctOption) {
+                explanation.className = "explanation-box mt-6 p-5 bg-green-50 border-l-4 border-green-500 rounded text-gray-700";
+                explanation.querySelector('h4').className = "font-bold text-green-800 mb-2";
+                explanation.querySelector('h4').innerHTML = '<i class="fas fa-check mr-1"></i> Correto!';
+            } else {
+                explanation.className = "explanation-box mt-6 p-5 bg-red-50 border-l-4 border-red-500 rounded text-gray-700";
+                explanation.querySelector('h4').className = "font-bold text-red-800 mb-2";
+                explanation.querySelector('h4').innerHTML = '<i class="fas fa-exclamation-triangle mr-1"></i> Incorreto. Veja o comentário:';
+            }
+        }
+
+        // Initial Render
+        renderQuiz();
+
+    </script>
+</body>
+</html>
